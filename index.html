@@ -1427,30 +1427,35 @@ if (searchInput) {
 }
 </script>
 
-    <section id="ai-quiz" style="background:#0f172a; padding:25px; margin:30px 0; border:1px solid #1e293b; border-radius:14px;">
+<section id="ai-quiz" style="background:#0f172a; padding:25px; margin:30px 0; border:1px solid #1e293b; border-radius:14px;">
 
     <h2 style="color:#38bdf8;">🎮 AI Quiz Challenge</h2>
 
     <p>Test your AI knowledge and earn points!</p>
 
     <div id="quiz-question">
-        Your AI Quiz will appear here.
+        Ready to test your AI knowledge?
     </div>
 
     <div id="quiz-options"></div>
 
     <p id="quiz-feedback"></p>
 
-    <p id="quiz-score">Score: 0</p>
+    <p id="quiz-score">Score: 0 / 5</p>
 
     <button id="quiz-next" style="background:#38bdf8; color:#050b16; padding:12px 20px; border:0; border-radius:8px; cursor:pointer;">
         Start Quiz
     </button>
-<button id="quiz-back" style="background:#1e293b; color:white; padding:12px 20px; border:0; border-radius:8px; cursor:pointer;">
-    Previous Question
-</button>
+
+    <button id="quiz-back" disabled style="background:#1e293b; color:white; padding:12px 20px; border:0; border-radius:8px; cursor:pointer;">
+        Previous Question
+    </button>
+
 </section>
+
 <script>
+(function () {
+alert("AI Quiz JavaScript is running!");
 const quizQuestions = [
     {
         question: "What does AI stand for?",
@@ -1481,97 +1486,163 @@ const quizQuestions = [
 
 let currentQuestion = 0;
 let score = 0;
-let answered = false;
 let quizAnswers = [];
+let started = false;
+let completed = false;
+
 const questionBox = document.getElementById("quiz-question");
 const optionsBox = document.getElementById("quiz-options");
 const feedbackBox = document.getElementById("quiz-feedback");
 const scoreBox = document.getElementById("quiz-score");
 const nextButton = document.getElementById("quiz-next");
 const backButton = document.getElementById("quiz-back");
-function showQuestion() {
-    answered = quizAnswers[currentQuestion] !== undefined;
-    const q = quizQuestions[currentQuestion];
 
-    questionBox.textContent = q.question;
-    optionsBox.innerHTML = "";
-    feedbackBox.textContent = "";
-    if (answered) {
-    const correct = quizQuestions[currentQuestion].answer;
+function updateScore() {
+    score = quizAnswers.reduce((total, answer, index) => {
+        return total + (
+            answer === quizQuestions[index].answer ? 1 : 0
+        );
+    }, 0);
+
+    scoreBox.textContent = "Score: " + score + " / 5";
+}
+
+function showQuestion() {
+
+    const q = quizQuestions[currentQuestion];
     const previousAnswer = quizAnswers[currentQuestion];
 
-    feedbackBox.textContent = previousAnswer === correct
-        ? "Correct! 🎉"
-        : "Incorrect! Correct answer: " + correct;
-}
-    nextButton.textContent = "Next Question";
+    questionBox.textContent =
+        "Question " + (currentQuestion + 1) + ": " + q.question;
+
+    optionsBox.innerHTML = "";
+    feedbackBox.textContent = "";
+
+    backButton.disabled = currentQuestion === 0;
+
+    if (previousAnswer !== undefined) {
+        feedbackBox.textContent =
+            previousAnswer === q.answer
+            ? "Correct! 🎉"
+            : "Incorrect! Correct answer: " + q.answer;
+    }
 
     q.options.forEach(option => {
+
         const button = document.createElement("button");
+
         button.textContent = option;
+
         button.style.cssText =
             "display:block; margin:10px 0; padding:12px; width:100%; cursor:pointer; border-radius:8px;";
 
-        button.onclick = () => checkAnswer(option);
+        if (previousAnswer !== undefined) {
+            button.disabled = true;
+            button.style.cursor = "not-allowed";
+        }
+
+        button.onclick = function () {
+            checkAnswer(option);
+        };
+
         optionsBox.appendChild(button);
     });
+
+    updateScore();
+
+    nextButton.textContent =
+        currentQuestion === quizQuestions.length - 1
+        ? "Finish Quiz"
+        : "Next Question";
 }
 
 function checkAnswer(selected) {
-  
+
+    if (quizAnswers[currentQuestion] !== undefined) return;
 
     quizAnswers[currentQuestion] = selected;
-    answered = true;
 
     const correct = quizQuestions[currentQuestion].answer;
 
     if (selected === correct) {
         feedbackBox.textContent = "Correct! 🎉";
     } else {
-        feedbackBox.textContent = "Incorrect! Correct answer: " + correct;
+        feedbackBox.textContent =
+            "Incorrect! Correct answer: " + correct;
     }
 
-    score = quizAnswers.reduce((total, answer, index) => {
-        return total + (answer === quizQuestions[index].answer ? 1 : 0);
-    }, 0);
+    updateScore();
 
-    scoreBox.textContent = "Score: " + score;
+    showQuestion();
 }
-nextButton.onclick = () => {
-    if (currentQuestion === 0 && !answered) {
-        showQuestion();
+
+function finishQuiz() {
+
+    completed = true;
+
+    questionBox.textContent = "Quiz Completed! 🏆";
+
+    optionsBox.innerHTML = "";
+
+    feedbackBox.textContent =
+        "You scored " + score + " out of " +
+        quizQuestions.length + "!";
+
+    nextButton.textContent = "Play Again";
+
+    backButton.disabled = true;
+}
+
+function resetQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+    quizAnswers = [];
+    started = true;
+    completed = false;
+
+    showQuestion();
+}
+
+nextButton.onclick = function () {
+
+    if (completed) {
+        resetQuiz();
         return;
-nextButton.onclick = () => {
-    if (currentQuestion === 0 && !answered) {
+    }
+
+    if (!started) {
+        started = true;
         showQuestion();
         return;
     }
 
-    if (!answered) {
-        feedbackBox.textContent = "Please select an answer first!";
+    if (quizAnswers[currentQuestion] === undefined) {
+        feedbackBox.textContent =
+            "Please select an answer first!";
+        return;
+    }
+
+    if (currentQuestion === quizQuestions.length - 1) {
+        finishQuiz();
         return;
     }
 
     currentQuestion++;
-
-    if (currentQuestion < quizQuestions.length) {
-        showQuestion();
-    } else {
-        questionBox.textContent = "Quiz Completed! 🏆";
-        optionsBox.innerHTML = "";
-        feedbackBox.textContent =
-            "You scored " + score + " out of " + quizQuestions.length + "!";
-        nextButton.textContent = "Play Again";
-        nextButton.onclick = () => location.reload();
-    }
+    showQuestion();
 };
-        backButton.onclick = () => {
-    if (currentQuestion > 0) {
+
+backButton.onclick = function () {
+
+    if (currentQuestion > 0 && started && !completed) {
         currentQuestion--;
         showQuestion();
     }
 };
+
+})();
 </script>
+
 <section id="guess-ai" style="background:#0f172a; padding:25px; margin:30px 0; border:1px solid #1e293b; border-radius:14px;">
 
     <h2 style="color:#38bdf8;">🤔 Guess the AI</h2>
