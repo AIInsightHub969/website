@@ -1427,21 +1427,22 @@ if (searchInput) {
 }
 </script>
 
+
 <section id="ai-quiz" style="background:#0f172a; padding:25px; margin:30px 0; border:1px solid #1e293b; border-radius:14px;">
 
     <h2 style="color:#38bdf8;">🎮 AI Quiz Challenge</h2>
+    <p>Test your AI knowledge with 50 beginner-friendly questions!</p>
 
-    <p>Test your AI knowledge and earn points!</p>
+    <p id="quiz-progress">Ready to test your AI knowledge?</p>
 
     <div id="quiz-question">
-        Ready to test your AI knowledge?
+        Click Start Quiz to begin!
     </div>
 
     <div id="quiz-options"></div>
 
     <p id="quiz-feedback"></p>
-
-    <p id="quiz-score">Score: 0 / 5</p>
+    <p id="quiz-score">Score: 0 / 50</p>
 
     <button id="quiz-next" style="background:#38bdf8; color:#050b16; padding:12px 20px; border:0; border-radius:8px; cursor:pointer;">
         Start Quiz
@@ -1457,31 +1458,357 @@ if (searchInput) {
 (function () {
 
 const quizQuestions = [
-    {
-        question: "What does AI stand for?",
-        options: ["Artificial Intelligence", "Automatic Internet", "Advanced Information"],
-        answer: "Artificial Intelligence"
-    },
-    {
-        question: "Which is an example of AI?",
-        options: ["Calculator", "ChatGPT", "Keyboard"],
-        answer: "ChatGPT"
-    },
-    {
-        question: "What does AI learn from?",
-        options: ["Data", "Water", "Electricity only"],
-        answer: "Data"
-    },
-    {
-        question: "Which AI tool creates images?",
-        options: ["Google Maps", "DALL-E", "Notepad"],
-        answer: "DALL-E"
-    },
-    {
-        question: "Can AI make mistakes?",
-        options: ["Yes", "No", "Never"],
-        answer: "Yes"
-    }
+
+{
+question: "What does AI stand for?",
+options: ["Artificial Intelligence", "Automatic Internet", "Advanced Information"],
+answer: "Artificial Intelligence",
+explanation: "AI stands for Artificial Intelligence, a field of computer science."
+},
+
+{
+question: "What is Artificial Intelligence?",
+options: ["A type of food", "Technology that enables machines to perform intelligent tasks", "A computer screen"],
+answer: "Technology that enables machines to perform intelligent tasks",
+explanation: "AI enables computers to perform tasks such as learning, reasoning and recognizing patterns."
+},
+
+{
+question: "Who is known as the Father of Artificial Intelligence?",
+options: ["Albert Einstein", "John McCarthy", "Isaac Newton"],
+answer: "John McCarthy",
+explanation: "John McCarthy is widely known as the Father of AI."
+},
+
+{
+question: "In which year was the term Artificial Intelligence introduced?",
+options: ["1956", "1980", "2005"],
+answer: "1956",
+explanation: "The term Artificial Intelligence became established at the Dartmouth workshop in 1956."
+},
+
+{
+question: "Who proposed the famous Turing Test?",
+options: ["Alan Turing", "Bill Gates", "Steve Jobs"],
+answer: "Alan Turing",
+explanation: "Alan Turing proposed the imitation game in 1950, which became known as the Turing Test."
+},
+
+{
+question: "Where was the famous 1956 AI workshop held?",
+options: ["Dartmouth College", "Oxford University", "Harvard Medical School"],
+answer: "Dartmouth College",
+explanation: "The Dartmouth workshop is considered a major starting point for AI as a research field."
+},
+
+{
+question: "Which of these is an example of AI?",
+options: ["ChatGPT", "A wooden chair", "A paper notebook"],
+answer: "ChatGPT",
+explanation: "ChatGPT uses AI to understand and generate text."
+},
+
+{
+question: "What does Machine Learning allow computers to do?",
+options: ["Learn patterns from data", "Grow physically", "Produce electricity"],
+answer: "Learn patterns from data",
+explanation: "Machine Learning is a branch of AI that learns patterns from data."
+},
+
+{
+question: "What is data in AI?",
+options: ["Information used by AI systems", "Only computer cables", "A type of battery"],
+answer: "Information used by AI systems",
+explanation: "Data can include text, images, audio, video and numbers."
+},
+
+{
+question: "How do many AI systems learn?",
+options: ["By learning patterns from examples", "By drinking water", "By sleeping"],
+answer: "By learning patterns from examples",
+explanation: "Many AI systems are trained using examples and data."
+},
+
+{
+question: "What is Deep Learning?",
+options: ["A type of computer hardware", "A part of Machine Learning using multi-layer neural networks", "A website"],
+answer: "A part of Machine Learning using multi-layer neural networks",
+explanation: "Deep Learning uses neural networks with multiple layers to learn complex patterns."
+},
+
+{
+question: "What is a neural network?",
+options: ["A network of connected computers only", "A model inspired by connected neurons", "A social media account"],
+answer: "A model inspired by connected neurons",
+explanation: "Artificial neural networks contain connected units that process information."
+},
+
+{
+question: "Which AI tool can generate text?",
+options: ["ChatGPT", "Calculator", "Paintbrush"],
+answer: "ChatGPT",
+explanation: "ChatGPT can generate text, answer questions and help with writing."
+},
+
+{
+question: "Which AI tool is known for generating images?",
+options: ["DALL-E", "Notepad", "File Explorer"],
+answer: "DALL-E",
+explanation: "DALL-E is an AI image generation system."
+},
+
+{
+question: "What is Generative AI?",
+options: ["AI that creates new content", "AI that only stores files", "A computer monitor"],
+answer: "AI that creates new content",
+explanation: "Generative AI can create text, images, audio and other content."
+},
+
+{
+question: "What is a chatbot?",
+options: ["A computer mouse", "A program that communicates with users", "A printer"],
+answer: "A program that communicates with users",
+explanation: "Chatbots interact with people through text or voice."
+},
+
+{
+question: "Which technology helps AI understand human language?",
+options: ["Natural Language Processing", "Computer cooling", "Screen brightness"],
+answer: "Natural Language Processing",
+explanation: "Natural Language Processing, or NLP, helps computers process human language."
+},
+
+{
+question: "What is Computer Vision?",
+options: ["A technology that helps computers understand images", "A computer keyboard", "A type of internet connection"],
+answer: "A technology that helps computers understand images",
+explanation: "Computer Vision helps AI analyze images and videos."
+},
+
+{
+question: "Which is an example of AI in healthcare?",
+options: ["Helping analyze medical images", "Making office chairs", "Printing blank pages"],
+answer: "Helping analyze medical images",
+explanation: "AI can assist healthcare professionals in analyzing medical images."
+},
+
+{
+question: "How can AI help students?",
+options: ["By providing learning assistance", "By removing all subjects", "By replacing every textbook"],
+answer: "By providing learning assistance",
+explanation: "AI tools can explain topics, provide practice and support learning."
+},
+
+{
+question: "Which is an example of AI in daily life?",
+options: ["Voice assistants", "A wooden table", "A paper cup"],
+answer: "Voice assistants",
+explanation: "Voice assistants use AI to understand and respond to requests."
+},
+
+{
+question: "What is a voice assistant?",
+options: ["A tool that responds to voice commands", "A computer speaker only", "A type of camera"],
+answer: "A tool that responds to voice commands",
+explanation: "Voice assistants use speech recognition and other AI technologies."
+},
+
+{
+question: "Which AI application can recommend videos?",
+options: ["Recommendation systems", "A calculator", "A flashlight"],
+answer: "Recommendation systems",
+explanation: "Recommendation systems suggest content based on user activity and preferences."
+},
+
+{
+question: "What is training data?",
+options: ["Data used to train an AI model", "A computer desk", "A type of password"],
+answer: "Data used to train an AI model",
+explanation: "Training data provides examples from which a model learns patterns."
+},
+
+{
+question: "What is an AI model?",
+options: ["A trained system that makes predictions or generates outputs", "A computer table", "A website address"],
+answer: "A trained system that makes predictions or generates outputs",
+explanation: "An AI model learns patterns from data and uses them to produce results."
+},
+
+{
+question: "What is an algorithm?",
+options: ["A set of instructions or steps", "A computer screen", "A type of battery"],
+answer: "A set of instructions or steps",
+explanation: "Algorithms provide steps for solving problems or completing tasks."
+},
+
+{
+question: "What is supervised learning?",
+options: ["Learning from labeled examples", "Learning without any data", "Learning from electricity"],
+answer: "Learning from labeled examples",
+explanation: "Supervised learning uses examples that include the correct answers or labels."
+},
+
+{
+question: "What is unsupervised learning?",
+options: ["Learning patterns from unlabeled data", "Learning only from teachers", "Learning from a keyboard"],
+answer: "Learning patterns from unlabeled data",
+explanation: "Unsupervised learning finds patterns in data without provided labels."
+},
+
+{
+question: "What is reinforcement learning?",
+options: ["Learning through rewards and penalties", "Learning by printing documents", "Learning by switching off computers"],
+answer: "Learning through rewards and penalties",
+explanation: "Reinforcement learning uses feedback to improve actions over time."
+},
+
+{
+question: "What is a prediction in AI?",
+options: ["An estimate based on learned patterns", "A guaranteed future fact", "A computer password"],
+answer: "An estimate based on learned patterns",
+explanation: "AI predictions are estimates and are not always correct."
+},
+
+{
+question: "Can AI make mistakes?",
+options: ["Yes", "No, never", "Only on Mondays"],
+answer: "Yes",
+explanation: "AI can produce incorrect information because of limitations in data or models."
+},
+
+{
+question: "What is an AI hallucination?",
+options: ["When AI generates incorrect or made-up information", "When a computer turns off", "When a screen becomes brighter"],
+answer: "When AI generates incorrect or made-up information",
+explanation: "AI hallucinations can sound convincing even when the information is false."
+},
+
+{
+question: "What is bias in AI?",
+options: ["Unfair or unbalanced results", "A faster internet connection", "A computer update"],
+answer: "Unfair or unbalanced results",
+explanation: "Bias can occur when training data or system design leads to unfair outcomes."
+},
+
+{
+question: "Why is data quality important in AI?",
+options: ["It can affect the quality of AI results", "It changes the computer color", "It increases screen size"],
+answer: "It can affect the quality of AI results",
+explanation: "Poor-quality data can lead to inaccurate or unreliable results."
+},
+
+{
+question: "What is a benefit of AI?",
+options: ["Helping automate repetitive tasks", "Making every decision perfect", "Removing the need for all learning"],
+answer: "Helping automate repetitive tasks",
+explanation: "AI can help people complete repetitive tasks more efficiently."
+},
+
+{
+question: "Can AI completely replace human judgment?",
+options: ["Yes, in every situation", "No, human judgment remains important", "AI never makes decisions"],
+answer: "No, human judgment remains important",
+explanation: "People need to review important AI results and make responsible decisions."
+},
+
+{
+question: "What is automation?",
+options: ["Using technology to perform tasks with less manual effort", "Drawing pictures by hand", "Turning a computer monitor around"],
+answer: "Using technology to perform tasks with less manual effort",
+explanation: "Automation allows systems to perform tasks with reduced human involvement."
+},
+
+{
+question: "Which field combines AI with robots?",
+options: ["Robotics", "Literature", "Geography"],
+answer: "Robotics",
+explanation: "Robotics combines engineering and computing, and can use AI to help robots perform tasks."
+},
+
+{
+question: "What is speech recognition?",
+options: ["Technology that converts spoken language into computer-readable information", "Technology for printing photos", "A type of computer mouse"],
+answer: "Technology that converts spoken language into computer-readable information",
+explanation: "Speech recognition helps computers identify spoken words."
+},
+
+{
+question: "What is facial recognition?",
+options: ["Technology that analyzes facial features", "A tool for editing documents", "A type of keyboard"],
+answer: "Technology that analyzes facial features",
+explanation: "Facial recognition systems analyze facial patterns to identify or compare faces."
+},
+
+{
+question: "Which AI application is used in navigation?",
+options: ["Traffic prediction and route suggestions", "Word processing only", "Screen recording"],
+answer: "Traffic prediction and route suggestions",
+explanation: "AI can help navigation systems estimate traffic and suggest routes."
+},
+
+{
+question: "What is a self-driving car designed to do?",
+options: ["Navigate with automated driving technology", "Fly like an airplane", "Work without any sensors"],
+answer: "Navigate with automated driving technology",
+explanation: "Self-driving systems use sensors and software to understand their surroundings."
+},
+
+{
+question: "What does AI stand for in computer science?",
+options: ["Artificial Intelligence", "Automatic Installation", "Advanced Internet"],
+answer: "Artificial Intelligence",
+explanation: "AI is the study and development of systems that perform tasks associated with intelligence."
+},
+
+{
+question: "Which of these is an example of machine learning?",
+options: ["An email spam filter learning patterns", "A paper calendar", "A simple light bulb"],
+answer: "An email spam filter learning patterns",
+explanation: "Spam filters can learn to recognize patterns in unwanted emails."
+},
+
+{
+question: "What is a prompt in Generative AI?",
+options: ["An instruction or input given to an AI system", "A computer cable", "A type of battery"],
+answer: "An instruction or input given to an AI system",
+explanation: "A prompt tells a generative AI system what you want it to do."
+},
+
+{
+question: "What should you do before trusting important AI information?",
+options: ["Verify it using reliable sources", "Believe everything immediately", "Share it without checking"],
+answer: "Verify it using reliable sources",
+explanation: "AI can make mistakes, so important information should be checked."
+},
+
+{
+question: "What is the purpose of AI ethics?",
+options: ["To encourage responsible and fair AI development", "To make computers heavier", "To increase screen brightness"],
+answer: "To encourage responsible and fair AI development",
+explanation: "AI ethics considers fairness, privacy, safety and accountability."
+},
+
+{
+question: "Why is privacy important when using AI tools?",
+options: ["To protect personal information", "To make AI slower", "To remove all computer files"],
+answer: "To protect personal information",
+explanation: "Users should avoid sharing sensitive personal information with AI tools."
+},
+
+{
+question: "Can AI generate music and audio?",
+options: ["Yes", "No, never", "Only with a printer"],
+answer: "Yes",
+explanation: "Some generative AI systems can create music, speech and other audio."
+},
+
+{
+question: "What is the future of AI likely to involve?",
+options: ["More AI applications across different fields", "The end of all computers", "No further technological development"],
+answer: "More AI applications across different fields",
+explanation: "AI research continues to develop new applications in education, science, business and more."
+}
+
 ];
 
 let currentQuestion = 0;
@@ -1494,6 +1821,7 @@ const questionBox = document.getElementById("quiz-question");
 const optionsBox = document.getElementById("quiz-options");
 const feedbackBox = document.getElementById("quiz-feedback");
 const scoreBox = document.getElementById("quiz-score");
+const progressBox = document.getElementById("quiz-progress");
 const nextButton = document.getElementById("quiz-next");
 const backButton = document.getElementById("quiz-back");
 
@@ -1504,13 +1832,17 @@ function updateScore() {
         );
     }, 0);
 
-    scoreBox.textContent = "Score: " + score + " / 5";
+    scoreBox.textContent = "Score: " + score + " / " + quizQuestions.length;
 }
 
 function showQuestion() {
 
     const q = quizQuestions[currentQuestion];
     const previousAnswer = quizAnswers[currentQuestion];
+
+    progressBox.textContent =
+        "Question " + (currentQuestion + 1) +
+        " of " + quizQuestions.length;
 
     questionBox.textContent =
         "Question " + (currentQuestion + 1) + ": " + q.question;
@@ -1522,9 +1854,8 @@ function showQuestion() {
 
     if (previousAnswer !== undefined) {
         feedbackBox.textContent =
-            previousAnswer === q.answer
-            ? "Correct! 🎉"
-            : "Incorrect! Correct answer: " + q.answer;
+            (previousAnswer === q.answer ? "Correct! 🎉 " : "Incorrect! ❌ ") +
+            "Correct answer: " + q.answer + " | " + q.explanation;
     }
 
     q.options.forEach(option => {
@@ -1534,11 +1865,17 @@ function showQuestion() {
         button.textContent = option;
 
         button.style.cssText =
-            "display:block; margin:10px 0; padding:12px; width:100%; cursor:pointer; border-radius:8px;";
+            "display:block; margin:10px 0; padding:12px; width:100%; cursor:pointer; border-radius:8px; border:1px solid #38bdf8; background:#1e293b; color:white; text-align:left;";
 
         if (previousAnswer !== undefined) {
             button.disabled = true;
             button.style.cursor = "not-allowed";
+
+            if (option === q.answer) {
+                button.style.background = "#166534";
+            } else if (option === previousAnswer) {
+                button.style.background = "#991b1b";
+            }
         }
 
         button.onclick = function () {
@@ -1562,14 +1899,11 @@ function checkAnswer(selected) {
 
     quizAnswers[currentQuestion] = selected;
 
-    const correct = quizQuestions[currentQuestion].answer;
+    const q = quizQuestions[currentQuestion];
 
-    if (selected === correct) {
-        feedbackBox.textContent = "Correct! 🎉";
-    } else {
-        feedbackBox.textContent =
-            "Incorrect! Correct answer: " + correct;
-    }
+    feedbackBox.textContent =
+        (selected === q.answer ? "Correct! 🎉 " : "Incorrect! ❌ ") +
+        "Correct answer: " + q.answer + " | " + q.explanation;
 
     updateScore();
 
@@ -1582,11 +1916,15 @@ function finishQuiz() {
 
     questionBox.textContent = "Quiz Completed! 🏆";
 
+    progressBox.textContent = "You completed all 50 AI questions!";
+
     optionsBox.innerHTML = "";
 
+    let percentage = Math.round((score / quizQuestions.length) * 100);
+
     feedbackBox.textContent =
-        "You scored " + score + " out of " +
-        quizQuestions.length + "!";
+        "Your final score: " + score + " / " +
+        quizQuestions.length + " (" + percentage + "%).";
 
     nextButton.textContent = "Play Again";
 
